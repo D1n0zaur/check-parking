@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Подсчёт парковочных мест</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header__title">
+      <span class="brand">Подсчёт парковочных мест</span>
+      <span class="app-name">Анализ парковки</span>
+    </div>
+    <p class="app-header__tagline">
+      Загрузите кадр с камеры — система найдёт машины и подсчитает занятые и свободные места
+    </p>
+  </header>
+
+  <main class="layout">
+    <aside class="panel panel--left">
+      <div class="block">
+        <label class="field-label" for="file-input">
+          Изображение
+          <span class="field-hint">JPG или PNG</span>
+        </label>
+        <input type="file" id="file-input" accept="image/jpeg,image/png" hidden>
+        <button type="button" class="btn btn--file" id="file-btn">Выбрать файл</button>
+        <p class="error-text" id="file-error"></p>
+      </div>
+
+      <div class="block">
+        <label class="field-label" for="conf-slider">
+          Порог уверенности
+          <span class="field-hint" id="conf-value">0.25</span>
+        </label>
+        <input type="range" id="conf-slider" min="0.05" max="0.95" step="0.05" value="0.25">
+      </div>
+
+      <div class="block">
+        <label class="field-label" for="spaces-input">
+          Всего мест на парковке
+          <span class="field-hint">Количество мест, охватываемых камерой</span>
+        </label>
+        <input type="number" id="spaces-input" class="text-input" value="20" min="1" max="1000">
+      </div>
+
+      <button type="button" class="btn btn--primary btn--block" id="analyze-btn" disabled>
+        Анализировать
+      </button>
+
+      <div class="block" id="stats-block" style="display: none;">
+        <h3 class="field-label">Статистика</h3>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-label">Всего мест</span>
+            <span class="stat-value" id="stat-total">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Занято</span>
+            <span class="stat-value stat-value--occupied" id="stat-occupied">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Свободно</span>
+            <span class="stat-value stat-value--free" id="stat-free">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Загрузка</span>
+            <span class="stat-value" id="stat-rate">0%</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="panel panel--center">
+      <div class="canvas-empty" id="canvas-empty">
+        <p>Загрузите изображение для анализа</p>
+      </div>
+      <div class="canvas-wrap" id="canvas-wrap" style="display: none;">
+        <div class="image-meta" id="image-meta"></div>
+        <img id="result-image" alt="Результат детекции">
+      </div>
+      <div class="loading" id="loading" style="display: none;">
+        <div class="spinner"></div>
+        <p>Обработка изображения...</p>
+      </div>
+      <div class="error-message" id="error-message" style="display: none;"></div>
+      <div class="no-detections" id="no-detections" style="display: none;">
+        <p>Машины не найдены. Попробуйте снизить порог уверенности.</p>
+      </div>
+    </section>
+
+    <aside class="panel panel--right">
+      <h3 class="field-label">Детекции</h3>
+      <div class="table-wrap">
+        <table class="detections-table" id="detections-table" aria-label="Таблица детекций">
+          <thead>
+            <tr>
+              <th scope="col">№</th>
+              <th scope="col">Conf</th>
+              <th scope="col">X</th>
+              <th scope="col">Y</th>
+              <th scope="col">W, px</th>
+              <th scope="col">H, px</th>
+            </tr>
+          </thead>
+          <tbody id="detections-tbody">
+            <tr class="empty-row">
+              <td colspan="6">Нет данных</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="app-footer">
+    <p>Система подсчёта парковочных мест</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

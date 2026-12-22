@@ -1,0 +1,11 @@
+# Веб-приложение (бэкенд)
+fastapi
+uvicorn
+python-multipart
+
+# ML и детекция
+ultralytics
+
+# Обработка изображений
+opencv-python
+Pillow
