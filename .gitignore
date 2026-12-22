@@ -46,7 +46,7 @@ weights/
 *.keras
 *.tflite
 
-#Исключение: сохраняем обученные веса модели для деплоя на Render
+# Исключение: сохраняем обученные веса модели для деплоя на Render
 !runs/detect/runs/train_cars/weights/best.pt
 
 #Datasets
