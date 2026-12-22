@@ -1,8 +1,14 @@
 # Система подсчёта парковочных мест
+![Python](https://img.shields.io/badge/Python-3.11-blue)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688)
+![YOLO](https://img.shields.io/badge/YOLO-Ultralytics-purple)
+![Docker](https://img.shields.io/badge/Docker-Ready-2496ED)
+![License](https://img.shields.io/badge/License-MIT-yellow)
+![Coursework](https://img.shields.io/badge/Course-ML--Detection-orange)
 
 Веб-приложение для автоматической детекции автомобилей на изображении с камеры парковки и подсчёта занятых и свободных мест. Проект включает полный цикл: авторазметку датасета, проверку разметки, дообучение модели YOLO, оценку точности размеров bounding box-ов и веб-интерфейс на FastAPI.
 
-**Демо на Render:** [https://check-parking.onrender.com/](https://check-parking.onrender.com/) *(подставьте точное имя вашего сервиса на Render, если оно отличается)*
+**Ссылка на сайт:** [https://check-parking.onrender.com/](https://check-parking.onrender.com/)
 
 ## Возможности
 
@@ -22,12 +28,18 @@
 
 ```
 .
+├── runs/
+│   └── detect/
+│       └── runs/
+│           └── train_cars/
+│               └── weights/
+│                   └── best.pt  # Обученные веса модели (~5 МБ)
+│
 ├── app.py                  # FastAPI-сервер и инференс модели
 ├── auto_annotate.py        # Авторазметка исходных фото и разбиение на train/val/test
 ├── check_labels.py         # Визуальная проверка разметки YOLO
 ├── train_cars.py           # Дообучение модели YOLO на классе car
 ├── evaluate_sizes.py       # Оценка MAE по ширине и высоте рамок на test-выборке
-├── evaluation_results.txt  # Результаты оценки размеров на тестовой выборке
 ├── requirements.txt        # Зависимости Python
 ├── Dockerfile              # Конфигурация контейнера для деплоя
 ├── .gitignore              # Исключаемые файлы и артефакты
@@ -125,8 +137,7 @@
 * Подсчёт свободных мест выполняется по формуле `max(0, total_spaces - occupied)` без привязки к конкретным парковочным зонам.
 * На небольшом датасете возможны ложные срабатывания при низком пороге уверенности и пропуски автомобилей, занимающих малую площадь кадра.
 
-## Деплой на Render (Docker)
+## Автор
 
-1. Запушьте проект в GitHub (файл `runs/detect/runs/train_cars/weights/best.pt` должен попасть в репозиторий благодаря исключению в `.gitignore`).
-2. Создайте новый **Web Service** на [Render](https://render.com/), подключите ваш GitHub-репозиторий и выберите окружение **Docker**.
-3. Render автоматически соберёт образ из `Dockerfile` и запустит сервис, пробросив переменную окружения `PORT`.
+**Новожеев Дмитрий**
+[github.com/D1n0zaur](https://github.com/D1n0zaur)
